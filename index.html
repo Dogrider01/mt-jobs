@@ -120,6 +120,14 @@ body.ios #nav button svg{width:26px;height:26px}
 body.ios #nav button.on{color:var(--brand)}
 body.ios #nav .badge{top:0;left:calc(50% + 6px)}
 /* ---------- home ---------- */
+.ph-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.refresh{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--brand-ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);flex:none}
+.refresh svg{width:17px;height:17px}
+.refresh.spin svg,.tb-refresh.spin svg{animation:sp .8s linear infinite}
+.refresh:disabled{opacity:.7}
+.tb-refresh{display:none}
+body.ios .tb-refresh{display:flex;position:absolute;right:max(10px,env(safe-area-inset-right));bottom:4px;width:36px;height:36px;align-items:center;justify-content:center;border:0;background:none;color:var(--brand);cursor:pointer}
+body.ios .tb-refresh svg{width:22px;height:22px}
 .newbar{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#ff5f57,#ff3b30);color:#fff;margin-bottom:14px;cursor:pointer;border:0;width:100%;text-align:left}
 .newbar b{font-size:16px}
 .newbar small{display:block;opacity:.9;font-size:13px}
@@ -321,10 +329,10 @@ body.ios .seg button{padding:7px 8px;font-size:13px}
     <div class="nav-foot" id="navFoot"></div>
   </nav>
   <div class="mainwrap">
-    <div class="topbar" id="topbar"><span class="ttl" id="topTitle">채용공고</span></div>
+    <div class="topbar" id="topbar"><span class="ttl" id="topTitle">채용공고</span><button class="tb-refresh" id="tbRefresh" aria-label="새로고침"><span data-ic="reload"></span></button></div>
     <main>
       <section class="tab on" id="tab-home">
-        <div class="phead"><h1>채용공고</h1><p id="homeSub"></p></div>
+        <div class="phead"><div class="ph-row"><h1>채용공고</h1><button class="refresh" id="btnRefresh" aria-label="새로고침"><span data-ic="reload"></span><span>새로고침</span></button></div><p id="homeSub"></p></div>
         <button class="newbar hidden" id="newbar"><span data-ic="spark"></span><div><b id="newbarT"></b><small>최근 3일 안에 올라온 공고예요</small></div><span class="go" id="newbarGo">새 공고만 보기</span></button>
         <div class="stats" id="homeStats"></div>
         <div class="searchbox"><span data-ic="search"></span><input type="search" id="q" placeholder="기관명·업무 검색 (진단검사, 병리, 혈액원…)"></div>
@@ -428,7 +436,8 @@ var IC = {
   people:'<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5"/><circle cx="16.5" cy="8" r="2.6"/><path d="M15.5 13.6c2.2.1 4 1.5 4.8 4.4"/>',
   screen:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20h6M12 16.5V20"/>',
   edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
-  map:'<path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>'
+  map:'<path d="M9 4.5L3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
+  reload:'<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v6h-6"/>'
 };
 function mapUrl(name,addr){ var q=(addr&&String(addr).trim())||String(name||'').replace(/\s*\(.*?\)\s*/g,' ').trim(); return 'https://map.naver.com/p/search/'+encodeURIComponent(q); }
 function ic(n,cls){ return '<svg class="i '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(IC[n]||'')+'</svg>'; }
@@ -926,6 +935,29 @@ function showCopy(txt){
   openSheet('<h2>지원 기록</h2><p class="sh-sub">아래 내용을 길게 눌러 전체 선택 후 복사하세요</p><div class="field"><textarea readonly style="min-height:200px;font-size:13px">'+esc(txt)+'</textarea></div><div class="btns"><button class="btn primary" id="cpOk">닫기</button></div>',function(sh){ var t=sh.querySelector('textarea'); t.focus(); t.select(); $('cpOk').onclick=closeSheet; });
 }
 
+
+/* ---------- refresh ---------- */
+var lastFetch=Date.now(), refreshing=false;
+function setSpin(on){ ['btnRefresh','tbRefresh'].forEach(function(id){ var b=$(id); if(b){ b.classList.toggle('spin',on); b.disabled=on; } }); }
+function refreshData(quiet){
+  if(!PUBLIC){ location.reload(); return; }
+  if(refreshing) return; refreshing=true; setSpin(true);
+  fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+  .then(function(d){
+    var before={}; JOBS.forEach(function(j){ before[j.id]=1; });
+    DATA=d||{}; JOBS=DATA.jobs||[]; BYID={}; JOBS.forEach(function(j){ BYID[j.id]=j; });
+    TODAY=todayKST(); lastFetch=Date.now();
+    var added=JOBS.filter(function(j){ return !before[j.id]; }).length;
+    renderAll();
+    if(added) toast('새 공고 '+added+'건을 불러왔어요');
+    else if(!quiet) toast('최신 공고예요 · 업데이트 '+(DATA.updated||'').replace(/-/g,'.'));
+  })
+  .catch(function(){ if(!quiet) toast('불러오지 못했어요. 인터넷 연결을 확인해 주세요'); })
+  .then(function(){ refreshing=false; setSpin(false); });
+}
+$('btnRefresh').onclick=function(){ refreshData(false); };
+$('tbRefresh').onclick=function(){ refreshData(false); };
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible' && PUBLIC && Date.now()-lastFetch>10*60*1000) refreshData(true); });
 /* ---------- render ---------- */
 function renderAll(){
   renderHome(); renderSaved(); renderApps(); renderMy();
