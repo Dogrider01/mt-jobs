@@ -129,7 +129,7 @@ body.ios #nav .badge{top:0;left:calc(50% + 6px)}
 .fcount{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;padding:0 6px}
 .fcount:empty{display:none}
 body.pc .fbtn{display:none}
-.quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .quick::-webkit-scrollbar{display:none}
 .tgl{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:7px 13px 7px 9px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tgl .bx{width:17px;height:17px;border-radius:50%;border:1.6px solid var(--faint);display:inline-flex;align-items:center;justify-content:center;color:#fff}
@@ -155,6 +155,18 @@ body.ios .fbox .fpanel{display:none}
 .apill{display:inline-flex;align-items:center;gap:5px;background:var(--brand-soft);color:var(--brand-ink);border:0;border-radius:999px;padding:5px 8px 5px 12px;font-size:13px;font-weight:700;cursor:pointer}
 .apill i{font-style:normal;width:16px;height:16px;border-radius:50%;background:rgba(15,110,140,.15);display:inline-flex;align-items:center;justify-content:center;font-size:10px}
 .aclear{background:none;border:0;color:var(--sub);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
+.dds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dd{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px 8px 12px;cursor:pointer;text-align:left}
+.dd .dl{display:block;font-size:11.5px;color:var(--sub);font-weight:600;line-height:1.2}
+.dd .dv{display:block;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd svg{width:16px;height:16px;flex:none;color:var(--faint);transition:transform .2s}
+.dd.set{border-color:var(--brand);background:var(--brand-soft)} .dd.set .dv{color:var(--brand-ink)}
+.dd.open{border-color:var(--ink)} .dd.open svg{transform:rotate(180deg);color:var(--ink)}
+.ddpanel{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);animation:ddIn .18s ease}
+@keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ddpanel .fchips{gap:7px}
+.ddfoot{display:flex;justify-content:flex-end;margin-top:10px}
+.quick .reset{margin-left:auto;flex:none;background:none;border:0;color:var(--sub);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px 6px}
 .listhead{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
 .listhead .count{margin:0;font-weight:700;color:var(--ink)}
 select.sel.small{padding:6px 28px 6px 12px;font-size:13.5px}
@@ -374,13 +386,10 @@ body.ios .seg button{padding:7px 8px;font-size:13px}
         <button class="newbar hidden" id="newbar"><span data-ic="spark"></span><div><b id="newbarT"></b><small>최근 3일 안에 올라온 공고예요</small></div><span class="go" id="newbarGo">새 공고만 보기</span></button>
         <div class="stats" id="homeStats"></div>
         <div class="fbox">
-          <div class="fbar">
-            <div class="searchbox"><span data-ic="search"></span><input type="search" id="q" placeholder="병원·기관명, 업무로 검색"></div>
-            <button class="fbtn" id="fbtn"><span data-ic="sliders"></span><span>필터</span><i class="fcount" id="fcount"></i></button>
-          </div>
+          <div class="searchbox"><span data-ic="search"></span><input type="search" id="q" placeholder="병원·기관명, 업무로 검색"></div>
+          <div class="dds" id="dds"></div>
+          <div class="ddpanel hidden" id="ddpanel"></div>
           <div class="quick" id="quick"></div>
-          <div class="fpanel" id="fpanel"></div>
-          <div class="active hidden" id="activeF"></div>
         </div>
         <div class="listhead"><span class="count" id="count"></span>
           <select class="sel small" id="selSort" aria-label="정렬"><option value="deadline">마감 임박순</option><option value="new">최근 추가순</option><option value="name">이름순</option></select></div>
@@ -471,6 +480,7 @@ var IC = {
   cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/>',
   bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
   chev:'<path d="M9 6l6 6-6 6"/>',
+  down:'<path d="M6 9l6 6 6-6"/>',
   copy:'<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   out:'<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
   trash:'<path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/>',
@@ -764,42 +774,42 @@ function bindPanel(root,after){
   root.querySelectorAll('.fc').forEach(function(b){ b.onclick=function(){ F[b.dataset.k]=b.dataset.v; saveF(); renderFilters(); renderJobs(); if(after) after(); }; });
 }
 var LBL={}; TYPES.forEach(function(x){ LBL['type:'+x[0]]=x[1]; }); EMPS.forEach(function(x){ LBL['emp:'+x[0]]=x[1]; });
+var openDD=null;
+var DDS=[['region','지역'],['type','기관'],['emp','고용형태']];
+function ddItems(key){
+  if(key==='region') return [['','전체']].concat(REGIONS.filter(function(r){ return JOBS.some(function(j){ return j.region===r; }); }).map(function(r){ return [r,r]; }));
+  return [['','전체']].concat(key==='type'?TYPES:EMPS);
+}
+function ddValue(key){ var v=F[key]; if(!v) return '전체'; return key==='region'?v:(LBL[key+':'+v]||v); }
 function renderFilters(){
+  // dropdown boxes
+  $('dds').innerHTML=DDS.map(function(d){ var set=!!F[d[0]];
+    return '<button class="dd'+(set?' set':'')+(openDD===d[0]?' open':'')+'" data-k="'+d[0]+'"><span style="min-width:0"><span class="dl">'+d[1]+'</span><span class="dv">'+esc(ddValue(d[0]))+'</span></span>'+ic('down')+'</button>'; }).join('');
+  $('dds').querySelectorAll('.dd').forEach(function(b){ b.onclick=function(){ openDD = openDD===b.dataset.k ? null : b.dataset.k; renderFilters(); }; });
+  // expanded list
+  var p=$('ddpanel');
+  if(openDD){
+    var key=openDD;
+    p.innerHTML='<div class="fchips">'+ddItems(key).map(function(it){ var n=countBy(key,it[0]), on=F[key]===it[0];
+      return '<button class="fc'+(on?' on':'')+'" data-v="'+esc(it[0])+'"'+(!n&&!on?' disabled':'')+'>'+esc(it[1])+'<small>'+n+'</small></button>'; }).join('')+'</div>';
+    p.classList.remove('hidden');
+    p.querySelectorAll('.fc').forEach(function(b){ b.onclick=function(){ F[key]=b.dataset.v; saveF(); openDD=null; renderFilters(); renderJobs(); }; });
+  } else { p.classList.add('hidden'); p.innerHTML=''; }
+  // quick toggles + reset
   var open=JOBS.filter(function(j){ return !dinfo(j.deadline).closed; }), nNew=open.filter(isNew).length;
-  var chk=ic('check');
+  var chk=ic('check'), anyF=!!(F.region||F.type||F.emp||F.q.trim());
   $('quick').innerHTML=
     '<button class="tgl t-new'+(F.onlyNew?' on':'')+'" data-t="onlyNew"><span class="bx">'+chk+'</span>새 공고'+(nNew?' '+nNew:'')+'</button>'+
     '<button class="tgl t-mine'+(F.mine?' on':'')+'" data-t="mine"><span class="bx">'+chk+'</span>내 조건</button>'+
-    '<button class="tgl t-closed'+(F.closed?' on':'')+'" data-t="closed"><span class="bx">'+chk+'</span>마감 포함</button>';
+    '<button class="tgl t-closed'+(F.closed?' on':'')+'" data-t="closed"><span class="bx">'+chk+'</span>마감 포함</button>'+
+    (anyF?'<button class="reset" id="fReset">초기화</button>':'');
   $('quick').querySelectorAll('.tgl').forEach(function(b){ b.onclick=function(){
     var k=b.dataset.t;
     if(k==='mine' && !hasPrefs()){ toast('마이페이지에서 희망 조건을 먼저 정해 주세요'); go('my'); return; }
     F[k]=!F[k]; saveF(); renderHome(); }; });
-  if(MODE==='pc'){ $('fpanel').innerHTML=panelHTML(false); bindPanel($('fpanel')); } else $('fpanel').innerHTML='';
-  var act=[];
-  if(F.region) act.push(['region',F.region]);
-  if(F.type) act.push(['type',LBL['type:'+F.type]||F.type]);
-  if(F.emp) act.push(['emp',LBL['emp:'+F.emp]||F.emp]);
-  if(F.q.trim()) act.push(['q','“'+F.q.trim()+'”']);
-  var a=$('activeF');
-  if(act.length){
-    a.classList.remove('hidden');
-    a.innerHTML=act.map(function(x){ return '<button class="apill" data-k="'+x[0]+'">'+esc(x[1])+'<i>✕</i></button>'; }).join('')+(act.length>1?'<button class="aclear" id="aclear">모두 지우기</button>':'');
-    a.querySelectorAll('.apill').forEach(function(b){ b.onclick=function(){ F[b.dataset.k]=''; if(b.dataset.k==='q') $('q').value=''; saveF(); renderFilters(); renderJobs(); }; });
-    if($('aclear')) $('aclear').onclick=function(){ F.region=F.type=F.emp=F.q=''; $('q').value=''; saveF(); renderFilters(); renderJobs(); };
-  } else { a.classList.add('hidden'); a.innerHTML=''; }
-  var n=(F.region?1:0)+(F.type?1:0)+(F.emp?1:0);
-  $('fcount').textContent=n?String(n):''; $('fbtn').classList.toggle('on',!!n);
+  if($('fReset')) $('fReset').onclick=function(){ F.region=F.type=F.emp=F.q=''; $('q').value=''; openDD=null; saveF(); renderFilters(); renderJobs(); };
   $('selSort').value=F.sort;
 }
-function filteredCount(){ return JOBS.filter(function(j){ return passes(j); }).length; }
-$('fbtn').onclick=function(){
-  function body(){ return '<h2>필터</h2><p class="sh-sub">원하는 조건을 골라 주세요</p><div class="fpanel stack" id="sheetPanel">'+panelHTML(true)+'</div>'+
-    '<div class="btns"><button class="btn primary" id="fApply">공고 '+filteredCount()+'건 보기</button><button class="btn ghost" id="fReset">조건 초기화</button></div>'; }
-  function bind(){ bindPanel($('sheetPanel'),refresh); $('fApply').onclick=closeSheet; $('fReset').onclick=function(){ F.region=F.type=F.emp=''; saveF(); renderFilters(); renderJobs(); refresh(); }; }
-  function refresh(){ $('sheet').innerHTML='<div class="grab"></div>'+body(); paintIcons($('sheet')); bind(); }
-  openSheet(body(),bind);
-};
 $('selSort').onchange=function(){ F.sort=this.value; saveF(); renderJobs(); };
 function renderJobs(){
   var list=JOBS.filter(function(j){ return passes(j); });
