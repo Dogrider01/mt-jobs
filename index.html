@@ -395,6 +395,39 @@ select.sel{background-color:var(--gfill)}
 .verbadge{position:fixed;left:12px;bottom:12px;z-index:26;font-size:11px;font-weight:700;color:var(--sub);background:var(--gfill,#f1f3f5);border:1.5px solid var(--ol2,#d0d5dc);border-radius:999px;padding:3px 9px;pointer-events:none;font-variant-numeric:tabular-nums}
 body.ios .verbadge{position:absolute;left:12px;bottom:calc(100% + 8px)}
 body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
+
+/* draft: hover highlight (mouse only) */
+@media (hover:hover) and (pointer:fine){
+  .card,.stat,.dd,.act,.refresh,select.sel,.newbar,.fc,#nav button{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease,color .16s ease}
+  .card:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 10px 24px -12px rgba(15,110,140,.45)}
+  .card.closed:hover{border-color:var(--ol)}
+  .card:hover .org{color:var(--brand-ink)}
+  .stat:hover{transform:translateY(-2px);border-color:var(--brand)}
+  .newbar:hover{border-color:var(--new);box-shadow:0 8px 20px -12px rgba(255,59,48,.5)}
+  .newbar:hover .go{filter:brightness(1.08)}
+  .act:hover{border-color:var(--brand);color:var(--brand-ink);background:var(--brand-soft)}
+  .act.map:hover{border-color:#2f8a5f;color:#2f8a5f;background:#e6f3ec}
+  .act.link:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff}
+  .act.saved:hover{filter:brightness(.97)}
+  .dd:hover,select.sel:hover,.refresh:hover{border-color:var(--brand);background-color:var(--brand-soft)}
+  .fc:hover:not(.on):not(:disabled){border-color:var(--brand);color:var(--brand-ink)}
+  body.pc #nav button:not(.on):hover{background:var(--gfill);color:var(--ink)}
+  .fbox .searchbox:hover{border-color:var(--brand)}
+}
+@media (prefers-reduced-motion: reduce){ .card:hover,.stat:hover{transform:none} }
+
+/* draft2: stronger in-card button hover */
+@media (hover:hover) and (pointer:fine){
+  .card .act{transition:transform .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease}
+  .card .act svg{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+  .card .act:hover{transform:translateY(-2px);box-shadow:0 6px 14px -8px rgba(30,41,59,.55)}
+  .card .act:hover svg{transform:scale(1.18)}
+  .card .act[data-a="save"]:hover{background:#f5b301;border-color:#d99a00;color:#fff}
+  .card .act[data-a="apply"]:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+  .card .act.map:hover{background:#2f8a5f;border-color:#2f8a5f;color:#fff}
+  .card .act.link:hover{background:#0b5670;border-color:#0b5670;color:#fff;box-shadow:0 8px 16px -8px rgba(15,110,140,.7)}
+  .card .act:active{transform:translateY(0) scale(.96);box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -441,7 +474,7 @@ body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
     <button data-tab="apps"><span data-ic="clip"></span><span>지원 현황</span><i class="badge" id="bdApps"></i></button>
     <button data-tab="my"><span data-ic="user"></span><span>마이페이지</span><i class="badge"></i></button>
     <div class="nav-foot" id="navFoot"></div>
-    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.1</div>
+    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.2</div>
   </nav>
   <div class="mainwrap">
     <div class="topbar" id="topbar"><span class="ttl" id="topTitle">채용공고</span><button class="tb-refresh" id="tbRefresh" aria-label="새로고침"><span data-ic="reload"></span></button></div>
@@ -497,7 +530,7 @@ body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
 'use strict';
 var FORCE = '';
 var PUBLIC = true;
-var APP_VERSION = 'A-1.1';
+var APP_VERSION = 'A-1.2';
 /* ---------- utils ---------- */
 var LS = {
   get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
