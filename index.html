@@ -129,7 +129,8 @@ body.ios #nav .badge{top:0;left:calc(50% + 6px)}
 .fcount{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center;padding:0 6px}
 .fcount:empty{display:none}
 body.pc .fbtn{display:none}
-.quick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.quick{display:flex;justify-content:flex-end;margin-top:-4px}
+.quick:empty{display:none}
 .quick::-webkit-scrollbar{display:none}
 .tgl{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:999px;padding:7px 13px 7px 9px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .tgl .bx{width:17px;height:17px;border-radius:50%;border:1.6px solid var(--faint);display:inline-flex;align-items:center;justify-content:center;color:#fff}
@@ -678,6 +679,7 @@ window.addEventListener('scroll',onScroll,{passive:true});
 /* ---------- home ---------- */
 var F={q:'',region:'',type:'',emp:'',sort:'deadline',closed:true,onlyNew:false,mine:false};
 try{ var sf=JSON.parse(LS.get('mtjobs-filters3')||'null'); if(sf) Object.keys(F).forEach(function(k){ if(k in sf) F[k]=sf[k]; }); }catch(e){}
+F.closed=true; F.mine=false;
 function saveF(){ LS.set('mtjobs-filters3',JSON.stringify(F)); }
 function hasPrefs(){ var p=S().prefs; return p.regions.length||p.types.length||p.emps.length; }
 function matchMine(j){
@@ -798,11 +800,7 @@ function renderFilters(){
   // quick toggles + reset
   var open=JOBS.filter(function(j){ return !dinfo(j.deadline).closed; }), nNew=open.filter(isNew).length;
   var chk=ic('check'), anyF=!!(F.region||F.type||F.emp||F.q.trim());
-  $('quick').innerHTML=
-    '<button class="tgl t-new'+(F.onlyNew?' on':'')+'" data-t="onlyNew"><span class="bx">'+chk+'</span>새 공고'+(nNew?' '+nNew:'')+'</button>'+
-    '<button class="tgl t-mine'+(F.mine?' on':'')+'" data-t="mine"><span class="bx">'+chk+'</span>내 조건</button>'+
-    '<button class="tgl t-closed'+(F.closed?' on':'')+'" data-t="closed"><span class="bx">'+chk+'</span>마감 포함</button>'+
-    (anyF?'<button class="reset" id="fReset">초기화</button>':'');
+  $('quick').innerHTML = anyF ? '<button class="reset" id="fReset">조건 초기화</button>' : '';
   $('quick').querySelectorAll('.tgl').forEach(function(b){ b.onclick=function(){
     var k=b.dataset.t;
     if(k==='mine' && !hasPrefs()){ toast('마이페이지에서 희망 조건을 먼저 정해 주세요'); go('my'); return; }
