@@ -428,6 +428,32 @@ body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
   .card .act.link:hover{background:#0b5670;border-color:#0b5670;color:#fff;box-shadow:0 8px 16px -8px rgba(15,110,140,.7)}
   .card .act:active{transform:translateY(0) scale(.96);box-shadow:none}
 }
+
+/* hover clip fix: give the horizontally scrolling stats row room to lift */
+.stats{padding-top:5px;margin-top:-5px;padding-bottom:4px;margin-bottom:10px}
+/* activity panel (PC only, right column) */
+.actpanel{display:none}
+body.pc .mainwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start}
+body.pc .actpanel{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:30px 20px 20px 4px;box-sizing:border-box}
+body.pc .ap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px}
+.ap-head b{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px}
+.ap-head small{font-size:12px;color:var(--sub)}
+.ap-clear{border:1.5px solid var(--ol2,#d0d5dc);background:var(--card);color:var(--sub);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.ap-clear:hover{border-color:var(--ol);color:var(--ink)}
+.ap-list{list-style:none;margin:0;padding:6px;flex:1;overflow:auto;background:var(--card);border:2px solid var(--ol);border-radius:18px}
+.ap-list li+li{border-top:1px dashed var(--ol2,#d0d5dc)}
+.ap-it{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background-color .15s}
+a.ap-it:hover{background:var(--gfill,#f1f3f5)}
+.ap-ic{flex:none;width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff}
+.ap-ic svg{width:16px;height:16px}
+.k-save{background:#f5b301} .k-unsave{background:#9aa3ae} .k-apply{background:var(--brand)} .k-map{background:#2f8a5f} .k-link{background:#0b5670}
+.ap-tx{min-width:0;display:flex;flex-direction:column}
+.ap-tx b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-tx small{font-size:12px;color:var(--sub)}
+.ap-empty{padding:18px 12px;font-size:13px;line-height:1.6;color:var(--sub);text-align:center}
+.ap-list li:first-child .ap-it{animation:apIn .25s ease}
+@keyframes apIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (max-width:1100px){ body.pc .mainwrap{display:block} body.pc .actpanel{display:none} }
 </style>
 </head>
 <body>
@@ -474,7 +500,7 @@ body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
     <button data-tab="apps"><span data-ic="clip"></span><span>지원 현황</span><i class="badge" id="bdApps"></i></button>
     <button data-tab="my"><span data-ic="user"></span><span>마이페이지</span><i class="badge"></i></button>
     <div class="nav-foot" id="navFoot"></div>
-    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.2</div>
+    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.3</div>
   </nav>
   <div class="mainwrap">
     <div class="topbar" id="topbar"><span class="ttl" id="topTitle">채용공고</span><button class="tb-refresh" id="tbRefresh" aria-label="새로고침"><span data-ic="reload"></span></button></div>
@@ -515,6 +541,10 @@ body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
         </div>
       </section>
     </main>
+    <aside class="actpanel" id="actPanel" aria-label="내 활동 기록">
+      <div class="ap-head"><div><b>내 활동</b><small>누른 순서대로 쌓여요 · 최근이 위</small></div><button class="ap-clear" id="apClear">지우기</button></div>
+      <ol class="ap-list" id="apList"></ol>
+    </aside>
   </div>
 </div>
 
@@ -530,7 +560,7 @@ body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
 'use strict';
 var FORCE = '';
 var PUBLIC = true;
-var APP_VERSION = 'A-1.2';
+var APP_VERSION = 'A-1.3';
 /* ---------- utils ---------- */
 var LS = {
   get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -836,6 +866,29 @@ function jobCard(j){
       '<a class="act link" href="'+esc(j.url)+'" target="_blank" rel="noopener">'+ic('ext')+'원문</a>'+
     '</div></article>';
 }
+
+/* ---- activity log (PC right panel) ---- */
+var ACT_KEY='mtjobs-activity';
+function actLoad(){ try{ return JSON.parse(LS.get(ACT_KEY)||'[]')||[]; }catch(e){ return []; } }
+function actSave(a){ LS.set(ACT_KEY,JSON.stringify(a.slice(0,60))); }
+var ACT_META={save:['관심 추가','starF','k-save'],unsave:['관심 해제','star','k-unsave'],apply:['지원했어요','check','k-apply'],map:['지도 열기','map','k-map'],link:['원문 보기','ext','k-link']};
+function actAdd(type,id){ var j=BYID[id]; var sv=S().saved[id]; var name=j?j.hospital:(sv&&(sv.org||sv.hospital))||'공고';
+  var a=actLoad(); a.unshift({t:type,id:id,n:name,ti:j?j.title:'',u:j?(type==='map'?mapUrl(j.hospital,j.address):j.url):'',ts:Date.now()}); actSave(a); renderAct(); }
+function actTime(ts){ var d=new Date(ts), s=Math.round((Date.now()-ts)/1000);
+  var hm=(d.getHours()<12?'오전 ':'오후 ')+((d.getHours()%12)||12)+':'+('0'+d.getMinutes()).slice(-2);
+  if(s<60) return '방금'; if(s<3600) return Math.floor(s/60)+'분 전'; if(d.toDateString()===new Date().toDateString()) return hm; return (d.getMonth()+1)+'/'+d.getDate()+' '+hm; }
+function renderAct(){ var el=$('apList'); if(!el) return; var a=actLoad();
+  if(!a.length){ el.innerHTML='<li class="ap-empty">공고에서 관심, 지원했어요, 지도, 원문을 누르면 여기에 누른 순서대로 쌓여요.</li>'; return; }
+  el.innerHTML=a.map(function(x){ var m=ACT_META[x.t]||['','dot',''];
+    var inner='<i class="ap-ic '+m[2]+'">'+ic(m[1])+'</i><span class="ap-tx"><b>'+esc(x.n)+'</b><small>'+m[0]+' · '+actTime(x.ts)+'</small></span>';
+    return '<li>'+(x.u?'<a class="ap-it" href="'+esc(x.u)+'" target="_blank" rel="noopener" title="'+esc(x.ti||x.n)+'">'+inner+'</a>':'<div class="ap-it">'+inner+'</div>')+'</li>'; }).join(''); }
+document.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.card .act'); if(!b) return; var c=b.closest('.card'); if(!c) return; var id=c.dataset.id;
+  if(b.dataset.a==='save'){ var was=!!S().saved[id]; setTimeout(function(){ var now=!!S().saved[id]; if(now!==was) actAdd(now?'save':'unsave',id); },0); return; }
+  if(b.dataset.a==='apply'){ actAdd('apply',id); return; }
+  if(b.classList.contains('map')){ actAdd('map',id); return; }
+  if(b.classList.contains('link')){ actAdd('link',id); return; } },true);
+if($('apClear')) $('apClear').onclick=function(){ actSave([]); renderAct(); };
+setInterval(renderAct,60000);
 function bindCards(root){
   root.querySelectorAll('.card [data-a]').forEach(function(b){
     b.onclick=function(ev){
@@ -1150,6 +1203,7 @@ function renderAll(){
   renderHome(); renderSaved(); renderApps(); renderMy();
   $('navFoot').textContent='업데이트 '+(DATA.updated||'').replace(/-/g,'.');
   $('verBadge').textContent='ver '+APP_VERSION;
+  renderAct();
 }
 boot();
 })();
