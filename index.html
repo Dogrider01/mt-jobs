@@ -623,9 +623,9 @@ function onScroll(){ $('topbar').classList.toggle('edge',window.scrollY>36); }
 window.addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- home ---------- */
-var F={q:'',region:'',type:'',emp:'',sort:'deadline',closed:false,onlyNew:false,mine:false};
-try{ var sf=JSON.parse(LS.get('mtjobs-filters2')||'null'); if(sf) Object.keys(F).forEach(function(k){ if(k in sf) F[k]=sf[k]; }); }catch(e){}
-function saveF(){ LS.set('mtjobs-filters2',JSON.stringify(F)); }
+var F={q:'',region:'',type:'',emp:'',sort:'deadline',closed:true,onlyNew:false,mine:false};
+try{ var sf=JSON.parse(LS.get('mtjobs-filters3')||'null'); if(sf) Object.keys(F).forEach(function(k){ if(k in sf) F[k]=sf[k]; }); }catch(e){}
+function saveF(){ LS.set('mtjobs-filters3',JSON.stringify(F)); }
 function hasPrefs(){ var p=S().prefs; return p.regions.length||p.types.length||p.emps.length; }
 function matchMine(j){
   var p=S().prefs;
