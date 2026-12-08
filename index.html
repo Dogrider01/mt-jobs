@@ -391,6 +391,10 @@ select.sel{background-color:var(--gfill)}
 .refresh{background:var(--gfill)}
 .act:not(.link):not(.saved):not(.applied){background:var(--gfill)}
 .tag{background:var(--gfill)}
+/* app version label, bottom-left */
+.verbadge{position:fixed;left:12px;bottom:12px;z-index:26;font-size:11px;font-weight:700;color:var(--sub);background:var(--gfill,#f1f3f5);border:1.5px solid var(--ol2,#d0d5dc);border-radius:999px;padding:3px 9px;pointer-events:none;font-variant-numeric:tabular-nums}
+body.ios .verbadge{position:absolute;left:12px;bottom:calc(100% + 8px)}
+body.pc .verbadge{position:static;align-self:flex-start;margin:0 10px 14px}
 </style>
 </head>
 <body>
@@ -437,6 +441,7 @@ select.sel{background-color:var(--gfill)}
     <button data-tab="apps"><span data-ic="clip"></span><span>지원 현황</span><i class="badge" id="bdApps"></i></button>
     <button data-tab="my"><span data-ic="user"></span><span>마이페이지</span><i class="badge"></i></button>
     <div class="nav-foot" id="navFoot"></div>
+    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.1</div>
   </nav>
   <div class="mainwrap">
     <div class="topbar" id="topbar"><span class="ttl" id="topTitle">채용공고</span><button class="tb-refresh" id="tbRefresh" aria-label="새로고침"><span data-ic="reload"></span></button></div>
@@ -492,6 +497,7 @@ select.sel{background-color:var(--gfill)}
 'use strict';
 var FORCE = '';
 var PUBLIC = true;
+var APP_VERSION = 'A-1.1';
 /* ---------- utils ---------- */
 var LS = {
   get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -1110,6 +1116,7 @@ document.addEventListener('visibilitychange',function(){ if(document.visibilityS
 function renderAll(){
   renderHome(); renderSaved(); renderApps(); renderMy();
   $('navFoot').textContent='업데이트 '+(DATA.updated||'').replace(/-/g,'.');
+  $('verBadge').textContent='ver '+APP_VERSION;
 }
 boot();
 })();
