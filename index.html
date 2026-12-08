@@ -724,7 +724,7 @@ function renderJobs(){
   });
   $('count').textContent='공고 '+list.length+'건';
   var el=$('jobList');
-  if(!list.length){ el.innerHTML='<div class="empty"><b>조건에 맞는 공고가 없어요</b>필터를 줄이거나 검색어를 바꿔 보세요.</div>'; return; }
+  if(!list.length){ el.innerHTML = JOBS.length ? '<div class="empty"><b>조건에 맞는 공고가 없어요</b>필터를 줄이거나 검색어를 바꿔 보세요.</div>' : '<div class="empty"><b>공고를 준비하고 있어요</b>매일 아침 8시쯤 새 공고가 올라와요. 잠시 후 다시 열어 주세요.</div>'; return; }
   el.innerHTML=list.map(jobCard).join(''); bindCards(el);
 }
 function toggleSave(j,id){
