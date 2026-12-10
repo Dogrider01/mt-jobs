@@ -156,7 +156,9 @@ body.ios .fbox .fpanel{display:none}
 .apill{display:inline-flex;align-items:center;gap:5px;background:var(--brand-soft);color:var(--brand-ink);border:0;border-radius:999px;padding:5px 8px 5px 12px;font-size:13px;font-weight:700;cursor:pointer}
 .apill i{font-style:normal;width:16px;height:16px;border-radius:50%;background:rgba(15,110,140,.15);display:inline-flex;align-items:center;justify-content:center;font-size:10px}
 .aclear{background:none;border:0;color:var(--sub);font-size:13px;font-weight:600;text-decoration:underline;cursor:pointer;padding:4px}
-.dds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:520px){ .dds{grid-template-columns:repeat(2,1fr)} }
+body.ios .dds{grid-template-columns:repeat(2,1fr)}
 .dd{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px 8px 12px;cursor:pointer;text-align:left}
 .dd .dl{display:block;font-size:11.5px;color:var(--sub);font-weight:600;line-height:1.2}
 .dd .dv{display:block;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -454,6 +456,12 @@ a.ap-it:hover{background:var(--gfill,#f1f3f5)}
 .ap-list li:first-child .ap-it{animation:apIn .25s ease}
 @keyframes apIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (max-width:1100px){ body.pc .mainwrap{display:block} body.pc .actpanel{display:none} }
+
+/* A-1.4 분야 태그 */
+.tag.dept{background:var(--card)}
+.tag.d-dx{color:#2563a8} .tag.d-path{color:#a23b6b} .tag.d-phys{color:#1f7a5a}
+.tag.d-mol{color:#6b4bb0} .tag.d-chk{color:#a8661a} .tag.d-etc{color:#5b6573}
+@media (prefers-color-scheme: dark){ .tag.d-dx{color:#7fb2ec} .tag.d-path{color:#e58fb6} .tag.d-phys{color:#5fd0a6} .tag.d-mol{color:#b59cf0} .tag.d-chk{color:#e8b066} .tag.d-etc{color:#a3adba} }
 </style>
 </head>
 <body>
@@ -500,7 +508,7 @@ a.ap-it:hover{background:var(--gfill,#f1f3f5)}
     <button data-tab="apps"><span data-ic="clip"></span><span>지원 현황</span><i class="badge" id="bdApps"></i></button>
     <button data-tab="my"><span data-ic="user"></span><span>마이페이지</span><i class="badge"></i></button>
     <div class="nav-foot" id="navFoot"></div>
-    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.3</div>
+    <div class="verbadge" id="verBadge" aria-label="앱 버전">A-1.4</div>
   </nav>
   <div class="mainwrap">
     <div class="topbar" id="topbar"><span class="ttl" id="topTitle">채용공고</span><button class="tb-refresh" id="tbRefresh" aria-label="새로고침"><span data-ic="reload"></span></button></div>
@@ -560,7 +568,7 @@ a.ap-it:hover{background:var(--gfill,#f1f3f5)}
 'use strict';
 var FORCE = '';
 var PUBLIC = true;
-var APP_VERSION = 'A-1.3';
+var APP_VERSION = 'A-1.4';
 /* ---------- utils ---------- */
 var LS = {
   get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
@@ -633,6 +641,25 @@ function isNew(j){ return !!j.added && dd(TODAY,j.added)<=2 && !dinfo(j.deadline
 var TYPE_CLS = {'대학병원':'t-univ','종합병원':'t-gen','공공병원':'t-pubh','공공기관':'t-pub','사기업':'t-priv'};
 var TYPES = [['대학병원','대학병원'],['종합병원','종합병원'],['공공병원','공공·보훈병원'],['공공기관','공공기관·협회'],['사기업','사기업·검사기관']];
 var EMPS = [['정규','정규직'],['계약','계약직'],['임시','임시직'],['시간','단시간·시간제']];
+var DEPTS = [['진단','진단검사'],['병리','병리'],['생리','생리기능'],['유전','분자·유전'],['검진','건강검진'],['기타','연구·기타'],['미표기','일반·미표기']];
+var DEPT_RX = {
+  '생리': /생리기능|기능검사|심전도|초음파|근전도|뇌파|신경생리|신경검사|폐기능|홀터|수면|유발전위|안과검사|녹내장|시야|청력|안과 검사|이비인후과|신경과|심혈관|부정맥|운동부하|EEG|EMG|ECG|EKG/i,
+  '병리': /병리과|병리실|병리팀|병리검사|병리 검사|병리 업무|조직|세포병리|세포검사|세포업무|면역염색|부검|구강병리/,
+  '유전': /분자|유전|NGS|PCR|염기서열/i,
+  '진단': /진단|채혈|혈액|미생물|임상화학|화학|수혈|검체|수탁|요검사|면역|혈청|응급검사|검사실|진검/,
+  '검진': /검진|건강증진/,
+  '기타': /연구|CRO|보험심사|임상시험|품질|교육|학술|QA|QC/i
+};
+function deptOf(j){
+  if(j._dept) return j._dept;
+  var t=((j.title||'')+' '+(j.duty||'')).replace(/임상병리/g,' ');
+  var out=['생리','병리','유전','진단','검진','기타'].filter(function(k){ return DEPT_RX[k].test(t); });
+  // '검사실'만으로 잡힌 진단검사는, 다른 분야가 이미 있으면 빼요 (예: 근전도 검사실)
+  if(out.length>1 && out.indexOf('진단')>=0 && !/진단|채혈|혈액|미생물|화학|수혈|검체|수탁|요검사|혈청|진검/.test(t)) out.splice(out.indexOf('진단'),1);
+  if(!out.length) out=['미표기'];
+  j._dept=out; return out;
+}
+var DEPT_CLS = {'진단':'d-dx','병리':'d-path','생리':'d-phys','유전':'d-mol','검진':'d-chk','기타':'d-etc'};
 var REGIONS = ['서울','경기','인천','부산','대구','광주','대전','울산','세종','강원','충북','충남','전북','전남','경북','경남','제주'];
 var ST = [['applied','지원완료'],['doc','서류합격'],['interview','면접'],['offer','최종합격'],['rejected','불합격']];
 var STL = {}; ST.forEach(function(s){ STL[s[0]]=s[1]; });
@@ -805,7 +832,7 @@ function onScroll(){ $('topbar').classList.toggle('edge',window.scrollY>36); }
 window.addEventListener('scroll',onScroll,{passive:true});
 
 /* ---------- home ---------- */
-var F={q:'',region:'',type:'',emp:'',sort:'deadline',closed:true,onlyNew:false,mine:false};
+var F={q:'',region:'',type:'',emp:'',dept:'',sort:'deadline',closed:true,onlyNew:false,mine:false};
 try{ var sf=JSON.parse(LS.get('mtjobs-filters3')||'null'); if(sf) Object.keys(F).forEach(function(k){ if(k in sf) F[k]=sf[k]; }); }catch(e){}
 F.closed=true; F.mine=false;
 function saveF(){ LS.set('mtjobs-filters3',JSON.stringify(F)); }
@@ -850,7 +877,7 @@ function jobCard(j){
   var dl=j.deadline?fmt(j.deadline)+(j.deadlineNote?' · '+esc(j.deadlineNote):''):(esc(j.deadlineNote)||'공고 원문에서 확인');
   return '<article class="card'+(nw?' isnew':'')+(i.closed?' closed':'')+'" data-id="'+esc(j.id)+'">'+
     '<div class="c-top"><div class="tags">'+(nw?'<span class="tag newb">NEW 새 공고</span>':'')+
-      '<span class="tag '+(TYPE_CLS[j.hospitalType]||'')+'">'+esc(j.hospitalType)+'</span>'+(mine?'<span class="tag mine">맞춤</span>':'')+'</div>'+
+      '<span class="tag '+(TYPE_CLS[j.hospitalType]||'')+'">'+esc(j.hospitalType)+'</span>'+deptOf(j).filter(function(d){ return d!=='미표기'; }).map(function(d){ return '<span class="tag dept '+DEPT_CLS[d]+'">'+esc(LBL['dept:'+d])+'</span>'; }).join('')+(mine?'<span class="tag mine">맞춤</span>':'')+'</div>'+
       '<span class="dday '+i.cls+'">'+i.text+'</span></div>'+
     '<h3 class="org">'+esc(j.hospital)+'</h3>'+
     '<p class="ttl">'+esc(j.title)+'</p>'+
@@ -858,7 +885,7 @@ function jobCard(j){
       (j.employment?'<span>'+ic('brief')+esc(j.employment)+'</span>':'')+
       (j.career?'<span>'+ic('person')+esc(j.career)+'</span>':'')+'</div>'+
     '<dl class="kv"><dt>업무</dt><dd>'+esc(j.duty||'-')+'</dd><dt>접수마감</dt><dd><b>'+dl+'</b></dd>'+
-      (j.headcount?'<dt>인원</dt><dd>'+esc(j.headcount)+'</dd>':'')+(j.pay?'<dt>급여</dt><dd>'+esc(j.pay)+'</dd>':'')+'</dl>'+
+      (j.headcount&&!/^\s*[0○oO○]\s*명\s*$/.test(j.headcount)?'<dt>인원</dt><dd>'+esc(j.headcount)+'</dd>':'')+(j.pay?'<dt>급여</dt><dd>'+esc(j.pay)+'</dd>':'')+'</dl>'+
     '<div class="actions">'+
       '<button class="act'+(saved?' saved':'')+'" data-a="save" aria-label="관심">'+ic(saved?'starF':'star')+'관심</button>'+
       '<button class="act'+(app?' applied':'')+'" data-a="apply">'+ic('check')+(app?esc(STL[app.status]||'지원완료'):'지원했어요')+'</button>'+
@@ -907,11 +934,12 @@ function passes(j,skip){
   if(skip!=='region' && F.region && j.region!==F.region) return false;
   if(skip!=='type' && F.type && j.hospitalType!==F.type) return false;
   if(skip!=='emp' && F.emp && (j.employment||'').indexOf(F.emp)<0) return false;
-  if(q){ var h=(j.hospital+' '+j.title+' '+j.duty+' '+j.city+' '+j.region+' '+j.hospitalType).toLowerCase(); if(h.indexOf(q)<0) return false; }
+  if(skip!=='dept' && F.dept && deptOf(j).indexOf(F.dept)<0) return false;
+  if(q){ var h=(j.hospital+' '+j.title+' '+j.duty+' '+j.city+' '+j.region+' '+j.hospitalType+' '+deptOf(j).map(function(d){ return LBL['dept:'+d]||d; }).join(' ')).toLowerCase(); if(h.indexOf(q)<0) return false; }
   return true;
 }
 function countBy(key,val){ return JOBS.filter(function(j){ if(!passes(j,key)) return false; if(!val) return true;
-  if(key==='region') return j.region===val; if(key==='type') return j.hospitalType===val; return (j.employment||'').indexOf(val)>=0; }).length; }
+  if(key==='region') return j.region===val; if(key==='type') return j.hospitalType===val; if(key==='dept') return deptOf(j).indexOf(val)>=0; return (j.employment||'').indexOf(val)>=0; }).length; }
 function panelHTML(stack){
   var regs=REGIONS.filter(function(r){ return JOBS.some(function(j){ return j.region===r; }); });
   function sec(key,label,items){
@@ -921,17 +949,18 @@ function panelHTML(stack){
   }
   return sec('region','지역',[['','전체']].concat(regs.map(function(r){ return [r,r]; })))+
          sec('type','기관 유형',[['','전체']].concat(TYPES))+
+         sec('dept','분야',[['','전체']].concat(DEPTS))+
          sec('emp','고용형태',[['','전체']].concat(EMPS));
 }
 function bindPanel(root,after){
   root.querySelectorAll('.fc').forEach(function(b){ b.onclick=function(){ F[b.dataset.k]=b.dataset.v; saveF(); renderFilters(); renderJobs(); if(after) after(); }; });
 }
-var LBL={}; TYPES.forEach(function(x){ LBL['type:'+x[0]]=x[1]; }); EMPS.forEach(function(x){ LBL['emp:'+x[0]]=x[1]; });
+var LBL={}; TYPES.forEach(function(x){ LBL['type:'+x[0]]=x[1]; }); EMPS.forEach(function(x){ LBL['emp:'+x[0]]=x[1]; }); DEPTS.forEach(function(x){ LBL['dept:'+x[0]]=x[1]; });
 var openDD=null;
-var DDS=[['region','지역'],['type','기관'],['emp','고용형태']];
+var DDS=[['region','지역'],['type','기관'],['dept','분야'],['emp','고용형태']];
 function ddItems(key){
   if(key==='region') return [['','전체']].concat(REGIONS.filter(function(r){ return JOBS.some(function(j){ return j.region===r; }); }).map(function(r){ return [r,r]; }));
-  return [['','전체']].concat(key==='type'?TYPES:EMPS);
+  return [['','전체']].concat(key==='type'?TYPES:key==='dept'?DEPTS:EMPS);
 }
 function ddValue(key){ var v=F[key]; if(!v) return '전체'; return key==='region'?v:(LBL[key+':'+v]||v); }
 function renderFilters(){
@@ -950,13 +979,13 @@ function renderFilters(){
   } else { p.classList.add('hidden'); p.innerHTML=''; }
   // quick toggles + reset
   var open=JOBS.filter(function(j){ return !dinfo(j.deadline).closed; }), nNew=open.filter(isNew).length;
-  var chk=ic('check'), anyF=!!(F.region||F.type||F.emp||F.q.trim());
+  var chk=ic('check'), anyF=!!(F.region||F.type||F.emp||F.dept||F.q.trim());
   $('quick').innerHTML = anyF ? '<button class="reset" id="fReset">조건 초기화</button>' : '';
   $('quick').querySelectorAll('.tgl').forEach(function(b){ b.onclick=function(){
     var k=b.dataset.t;
     if(k==='mine' && !hasPrefs()){ toast('마이페이지에서 희망 조건을 먼저 정해 주세요'); go('my'); return; }
     F[k]=!F[k]; saveF(); renderHome(); }; });
-  if($('fReset')) $('fReset').onclick=function(){ F.region=F.type=F.emp=F.q=''; $('q').value=''; openDD=null; saveF(); renderFilters(); renderJobs(); };
+  if($('fReset')) $('fReset').onclick=function(){ F.region=F.type=F.emp=F.dept=F.q=''; $('q').value=''; openDD=null; saveF(); renderFilters(); renderJobs(); };
   $('selSort').value=F.sort;
 }
 $('selSort').onchange=function(){ F.sort=this.value; saveF(); renderJobs(); };
