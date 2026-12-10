@@ -154,8 +154,8 @@
   },
   {
    "site": "경희의료원",
-   "ok": false,
-   "note": "채용 페이지가 recruit.incruit.com/khmc 로 연결되는데 허용되지 않은 사이트라 열지 못함"
+   "ok": true,
+   "note": "recruit.incruit.com/khmc 확인. 진행중 임상병리사 공고 없음(내분비연구실·직업환경의학과·심장내과 임상병리사 공고는 모두 마감)"
   }
  ]
 }
