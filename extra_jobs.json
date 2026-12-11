@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "jobs": [
   {
    "id": "snuh-2026-12-lab",
@@ -18,7 +18,7 @@
    "deadlineNote": "12/18(금) 10:00 마감",
    "url": "https://recruit.snuh.org/joining/recruit/view.do?notice_type=E&recruit_id=26153",
    "source": "병원 홈페이지",
-   "added": "2026-12-10"
+   "added": "2026-12-11"
   },
   {
    "id": "snuh-2026-12-lab-gangnam",
@@ -37,7 +37,7 @@
    "deadlineNote": "12/18(금) 10:00 마감",
    "url": "https://recruit.snuh.org/joining/recruit/view.do?notice_type=E&recruit_id=26153",
    "source": "병원 홈페이지",
-   "added": "2026-12-10"
+   "added": "2026-12-11"
   },
   {
    "id": "smc-2026-12-lab-eye",
@@ -56,7 +56,7 @@
    "deadlineNote": "12/16(수) 09:00 마감",
    "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAC20036&cPage=1",
    "source": "병원 홈페이지",
-   "added": "2026-12-10"
+   "added": "2026-12-11"
   },
   {
    "id": "kuanam-2026-12-lab-pathology",
@@ -75,26 +75,7 @@
    "deadlineNote": "12/14(월) 15:00 마감",
    "url": "https://kumc.recruiter.co.kr/career/jobs/136907",
    "source": "병원 홈페이지",
-   "added": "2026-12-10"
-  },
-  {
-   "id": "kuanam-2026-12-lab-neuro",
-   "hospital": "고려대학교 안암병원",
-   "hospitalType": "대학병원",
-   "region": "서울",
-   "city": "성북구",
-   "address": "서울특별시 성북구 고려대로 73",
-   "title": "[안암병원 26-234] 신경과(신경생리검사실) 계약직 임상병리사 모집",
-   "duty": "신경생리검사(자율신경 기능검사, 뇌파, 근전도, 유발전위, 뇌혈류초음파 등)",
-   "employment": "계약직(1년)",
-   "career": "신입·경력(상급종합병원 신경생리검사 2년 이상 우대)",
-   "headcount": "0명",
-   "pay": "",
-   "deadline": "2026-12-11",
-   "deadlineNote": "12/11(금) 15:00 마감",
-   "url": "https://kumc.recruiter.co.kr/career/jobs/136385",
-   "source": "병원 홈페이지",
-   "added": "2026-12-10"
+   "added": "2026-12-11"
   },
   {
    "id": "kuanam-2027-intern-lab",
@@ -113,7 +94,7 @@
    "deadlineNote": "12/10(목)부터 접수, 12/16(수) 23:59 마감",
    "url": "https://kumc.recruiter.co.kr/career/jobs/136841",
    "source": "병원 홈페이지",
-   "added": "2026-12-10"
+   "added": "2026-12-11"
   }
  ],
  "sites": [
@@ -125,17 +106,17 @@
   {
    "site": "가톨릭중앙의료원",
    "ok": true,
-   "note": "전체 기관 목록 확인, 진행중 임상병리사 공고 없음(서울성모 기능검사팀 건은 12/10 10:00 마감). 병리팀 병원지원직은 '임상병리사 채용 아님' 명시(제외). 인천성모는 별도 사이트라 미확인"
+   "note": "서울성모·여의도·의정부·부천·은평·성빈센트·대전·성의교정·중앙의료원 목록 확인, 진행중 임상병리사 공고 없음. 서울성모 병리팀 병원지원직은 '임상병리사 채용 아님' 명시(제외). 인천성모는 별도 사이트라 미확인"
   },
   {
    "site": "삼성서울병원",
    "ok": true,
-   "note": "안과검사실 임상병리사 1건(12/16). 미생물검사실 보조원은 면허 요건 없음(제외)"
+   "note": "안과검사실 임상병리사 1건(12/16 09:00). 미생물검사실 보조원은 면허 요건 없음(제외)"
   },
   {
    "site": "서울아산병원",
    "ok": true,
-   "note": "진행중 임상병리사 공고 없음"
+   "note": "진행중 임상병리사 공고 없음(진단검사의학팀 건은 12/6 마감)"
   },
   {
    "site": "세브란스(연세의료원)",
@@ -145,7 +126,7 @@
   {
    "site": "고려대학교의료원",
    "ok": true,
-   "note": "kumc.recruiter.co.kr 확인. 안암 3건(병리과, 신경생리검사실, 2027 인턴). 구로 핵의학과는 보건의료정보관리사, 안산 의생명연구센터는 면허 무관(제외)"
+   "note": "kumc.recruiter.co.kr 확인. 안암 2건(병리과 대체인력 12/14, 2027 인턴 임상병리사 12/16). 신경생리검사실 건은 마감. 구로 핵의학과는 보건의료정보관리사, 안산 의생명연구센터는 면허 무관(제외)"
   },
   {
    "site": "아주대학교의료원",
@@ -154,8 +135,8 @@
   },
   {
    "site": "경희의료원",
-   "ok": true,
-   "note": "recruit.incruit.com/khmc 확인. 진행중 임상병리사 공고 없음(내분비연구실·직업환경의학과·심장내과 임상병리사 공고는 모두 마감)"
+   "ok": false,
+   "note": "채용공고가 recruit.incruit.com/khmc 에 있으나 오늘은 브라우저 접근이 허용되지 않아 미확인"
   }
  ]
 }
