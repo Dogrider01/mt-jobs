@@ -95,6 +95,25 @@
    "url": "https://kumc.recruiter.co.kr/career/jobs/136841",
    "source": "병원 홈페이지",
    "added": "2026-12-13"
+  },
+  {
+   "id": "yuhs-2026-checkup-lab",
+   "hospital": "세브란스병원(신촌) 체크업",
+   "hospitalType": "대학병원",
+   "region": "서울",
+   "city": "서대문구",
+   "address": "서울특별시 서대문구 연세로 50-1",
+   "title": "[상시 채용-신촌] 간호사, 방사선사, 임상병리사 (계약직) 체크업)검진팀 2026년 상시 모집",
+   "duty": "세브란스 체크업 검진팀 임상병리 업무",
+   "employment": "계약직",
+   "career": "",
+   "headcount": "",
+   "pay": "",
+   "deadline": "2027-02-28",
+   "deadlineNote": "상시 모집, 2027-02-28 23:59까지(공고 본문은 목록에서만 확인)",
+   "url": "https://yuhs.recruiter.co.kr/app/jobnotice/list",
+   "source": "병원 홈페이지",
+   "added": "2026-12-13"
   }
  ],
  "sites": [
@@ -121,7 +140,7 @@
   {
    "site": "세브란스(연세의료원)",
    "ok": true,
-   "note": "yuhs.recruiter.co.kr 100개 목록 확인. 신촌·강남·용인 임상병리사 공고 모두 마감"
+   "note": "yuhs.recruiter.co.kr 목록 확인. 신촌 체크업 검진팀 상시 모집(간호사·방사선사·임상병리사, 2027-02-28까지) 접수중. 개별 임상병리사 공고는 모두 마감"
   },
   {
    "site": "고려대학교의료원",
