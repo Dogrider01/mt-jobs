@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-16",
  "jobs": [
   {
    "id": "snuh-2026-12-lab",
@@ -18,7 +18,7 @@
    "deadlineNote": "12/18(금) 10:00 마감",
    "url": "https://recruit.snuh.org/joining/recruit/view.do?notice_type=E&recruit_id=26153",
    "source": "병원 홈페이지",
-   "added": "2026-12-13"
+   "added": "2026-12-16"
   },
   {
    "id": "snuh-2026-12-lab-gangnam",
@@ -37,45 +37,121 @@
    "deadlineNote": "12/18(금) 10:00 마감",
    "url": "https://recruit.snuh.org/joining/recruit/view.do?notice_type=E&recruit_id=26153",
    "source": "병원 홈페이지",
-   "added": "2026-12-13"
+   "added": "2026-12-16"
   },
   {
-   "id": "smc-2026-12-lab-eye",
-   "hospital": "삼성서울병원",
+   "id": "cmcseoul-2026-12-lab-pathology",
+   "hospital": "가톨릭대학교 서울성모병원",
+   "hospitalType": "대학병원",
+   "region": "서울",
+   "city": "서초구",
+   "address": "서울특별시 서초구 반포대로 222",
+   "title": "[서울성모] 임상병리직(병리팀/계약직) 공개채용",
+   "duty": "병리팀 임상병리 업무(조직병리 검사실 경력 우대)",
+   "employment": "계약직(1년 단위, 최대 2년)",
+   "career": "신입·경력(대학·종합병원 경력 우대)",
+   "headcount": "0명",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-20",
+   "deadlineNote": "12/20(일) 23:59 마감, 입사 2027-01-01 예정",
+   "url": "https://recruit.cmcnu.or.kr/cmcseoul/application/appView.do?seq_no=16738&cPage=1",
+   "source": "병원 홈페이지",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "amc-2026-12-lab-pathology",
+   "hospital": "서울아산병원",
+   "hospitalType": "대학병원",
+   "region": "서울",
+   "city": "송파구",
+   "address": "서울특별시 송파구 올림픽로43길 88",
+   "title": "병리팀 임상병리사 모집",
+   "duty": "유전체 검사 운영 및 행정 업무(1일 8시간, 08:30-17:30)",
+   "employment": "기간직(~2027-04-05, 이후 연장 검토)",
+   "career": "신입·경력(해당 업무 경력 우대)",
+   "headcount": "0명",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-21",
+   "deadlineNote": "12/21(월) 23:00 마감",
+   "url": "https://recruit.amc.seoul.kr/recruit/career/view.do?seq=5604&scheduleno=20260484",
+   "source": "병원 홈페이지",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "yongin-sev-2026-12-lab-pathology",
+   "hospital": "용인세브란스병원",
+   "hospitalType": "대학병원",
+   "region": "경기",
+   "city": "용인시 기흥구",
+   "address": "경기도 용인시 기흥구 동백죽전대로 363",
+   "title": "[일반-용인] 병리팀 임상병리사(계약직) 신규채용 26.12",
+   "duty": "병리팀 임상병리 업무(병리과 경력·육안조직검사 경험 우대)",
+   "employment": "계약직(1년, 근무평가에 따라 연장 가능)",
+   "career": "신입·경력",
+   "headcount": "2명",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-21",
+   "deadlineNote": "12/21(월) 23:59 마감",
+   "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275430",
+   "source": "병원 홈페이지",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "yongin-sev-2026-12-lab-dx",
+   "hospital": "용인세브란스병원",
+   "hospitalType": "대학병원",
+   "region": "경기",
+   "city": "용인시 기흥구",
+   "address": "경기도 용인시 기흥구 동백죽전대로 363",
+   "title": "[일반-용인] 진단검사의학팀 임상병리사(휴직대체 계약직) 신규채용 26.12",
+   "duty": "진단검사의학팀 임상병리 업무(주말·교대근무)",
+   "employment": "휴직대체 계약직(발령일~2027-04-25)",
+   "career": "신입·경력(진단검사·채혈실 경력 1년 이상 우대)",
+   "headcount": "1명",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-21",
+   "deadlineNote": "12/21(월) 23:59 마감",
+   "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275324",
+   "source": "병원 홈페이지",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "gangnam-sev-2026-12-lab-eeg",
+   "hospital": "강남세브란스병원",
    "hospitalType": "대학병원",
    "region": "서울",
    "city": "강남구",
-   "address": "서울특별시 강남구 일원로 81",
-   "title": "안과검사실 계약직 임상병리사 채용(기간한정)",
-   "duty": "녹내장 검사(시야·시신경검사), 안저촬영 및 안과 검사 업무",
-   "employment": "전문계약직('27.1.11~'28.2.3)",
-   "career": "무관",
-   "headcount": "",
-   "pay": "월 410만원 수준(세전)",
-   "deadline": "2026-12-16",
-   "deadlineNote": "12/16(수) 09:00 마감",
-   "url": "https://www.samsunghospital.com/home/recruit/recruitInfo/recruitNoticeView.do?RECRUIT_CD=2026HAC20036&cPage=1",
+   "address": "서울특별시 강남구 언주로 211",
+   "title": "[일반-강남] 임상병리사(계약직) 신경과/소아청소년과 26.12 모집",
+   "duty": "신경과·소아청소년과 비디오뇌파검사/수면다원검사(야간) 등",
+   "employment": "계약직(단시간 주 32시간, 교대·토요일 근무, 1년)",
+   "career": "신입·경력(뇌파·수면다원검사 경력 우대)",
+   "headcount": "1명",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-20",
+   "deadlineNote": "12/20(일) 23:59 마감",
+   "url": "https://yuhs.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275256",
    "source": "병원 홈페이지",
-   "added": "2026-12-13"
+   "added": "2026-12-16"
   },
   {
-   "id": "kuanam-2026-12-lab-pathology",
-   "hospital": "고려대학교 안암병원",
+   "id": "kuguro-2026-12-lab-echo",
+   "hospital": "고려대학교 구로병원",
    "hospitalType": "대학병원",
    "region": "서울",
-   "city": "성북구",
-   "address": "서울특별시 성북구 고려대로 73",
-   "title": "[안암병원 26-238] 병리과 계약직 임상병리사 모집(대체인력)",
-   "duty": "병리과 임상병리 업무(조직병리 유경험자 우대)",
-   "employment": "계약직(입사일~2027.04.26)",
-   "career": "신입·경력",
+   "city": "구로구",
+   "address": "서울특별시 구로구 구로동로 148",
+   "title": "[구로병원] 순환기내과(심장초음파실) 계약직 임상병리사 모집(대체인력)",
+   "duty": "심장초음파실 근무, 포터블 검사(상근 08:30~17:30)",
+   "employment": "계약직 대체인력(채용시~2028-03-26)",
+   "career": "경력(종합병원 심장초음파실 6개월 이상 우대)",
    "headcount": "0명",
-   "pay": "",
-   "deadline": "2026-12-14",
-   "deadlineNote": "12/14(월) 15:00 마감",
-   "url": "https://kumc.recruiter.co.kr/career/jobs/136907",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-20",
+   "deadlineNote": "12/20(일) 23:59 마감",
+   "url": "https://kumc.recruiter.co.kr/career/jobs/137326",
    "source": "병원 홈페이지",
-   "added": "2026-12-13"
+   "added": "2026-12-16"
   },
   {
    "id": "kuanam-2027-intern-lab",
@@ -88,74 +164,93 @@
    "duty": "진단검사의학과·병리과 인턴 임상병리사",
    "employment": "인턴",
    "career": "신입(2027년 졸업예정자 가능)",
-   "headcount": "",
+   "headcount": "○명",
    "pay": "",
    "deadline": "2026-12-16",
-   "deadlineNote": "12/10(목)부터 접수, 12/16(수) 23:59 마감",
+   "deadlineNote": "12/16(수) 23:59 마감",
    "url": "https://kumc.recruiter.co.kr/career/jobs/136841",
    "source": "병원 홈페이지",
-   "added": "2026-12-13"
+   "added": "2026-12-16"
   },
   {
-   "id": "yuhs-2026-checkup-lab",
-   "hospital": "세브란스병원(신촌) 체크업",
+   "id": "ajou-2026-12-lab-checkup",
+   "hospital": "아주대학교병원",
    "hospitalType": "대학병원",
-   "region": "서울",
-   "city": "서대문구",
-   "address": "서울특별시 서대문구 연세로 50-1",
-   "title": "[상시 채용-신촌] 간호사, 방사선사, 임상병리사 (계약직) 체크업)검진팀 2026년 상시 모집",
-   "duty": "세브란스 체크업 검진팀 임상병리 업무",
+   "region": "경기",
+   "city": "수원시",
+   "address": "경기도 수원시 영통구 월드컵로 164",
+   "title": "건강증진센터 출장검진 임상병리사(계약직)",
+   "duty": "건강증진센터 출장검진 임상병리 업무(상세는 공고 이미지 참고)",
    "employment": "계약직",
    "career": "",
    "headcount": "",
-   "pay": "",
-   "deadline": "2027-02-28",
-   "deadlineNote": "상시 모집, 2027-02-28 23:59까지(공고 본문은 목록에서만 확인)",
-   "url": "https://yuhs.recruiter.co.kr/app/jobnotice/list",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-20",
+   "deadlineNote": "12/20(일) 23:59 마감",
+   "url": "https://ajoumc.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=275245",
    "source": "병원 홈페이지",
-   "added": "2026-12-13"
+   "added": "2026-12-16"
+  },
+  {
+   "id": "khmc-2026-12-lab-dx",
+   "hospital": "경희대학교병원",
+   "hospitalType": "대학병원",
+   "region": "서울",
+   "city": "동대문구",
+   "address": "서울특별시 동대문구 경희대로 23",
+   "title": "계약직 신입직원 [진단검사의학과 임상병리사] 공개채용",
+   "duty": "진단검사의학과 임상병리 업무",
+   "employment": "계약직",
+   "career": "신입",
+   "headcount": "",
+   "pay": "병원 규정에 따름",
+   "deadline": "2026-12-21",
+   "deadlineNote": "12/21(일) 23:59 마감",
+   "url": "https://recruit.incruit.com/khmc/job/2612140015",
+   "source": "병원 홈페이지",
+   "added": "2026-12-16"
   }
  ],
  "sites": [
   {
    "site": "서울대학교병원",
    "ok": true,
-   "note": "진행중 대체근로자 통합채용(12/18 10:00 마감)에 임상병리사 2자리(진단검사의학과, 강남센터 헬스팀)"
+   "note": "대체근로자 통합채용(12/18 10:00 마감)에 임상병리사 2자리(진단검사의학과, 강남센터 헬스팀). 나머지는 의사직"
   },
   {
    "site": "가톨릭중앙의료원",
    "ok": true,
-   "note": "서울성모·여의도·의정부·부천·은평·성빈센트·대전·중앙의료원·성의교정 목록 확인, 진행중 임상병리사 공고 없음. 서울성모 병리팀 병원지원직은 '임상병리사 채용 아님' 명시(제외). 인천성모는 별도 사이트(cmcism.recruiter.co.kr)라 미확인"
+   "note": "서울성모·여의도·의정부·부천·은평·성빈센트·대전·중앙의료원 목록 확인. 서울성모 병리팀 임상병리직 1건(12/20). 병리팀 병원지원직은 '임상병리사 채용 아님' 명시(제외), 은평 실험기술직은 동물실험(제외). 인천성모는 별도 사이트라 미확인"
   },
   {
    "site": "삼성서울병원",
    "ok": true,
-   "note": "1~6쪽 확인. 안과검사실 임상병리사 1건(12/16 09:00). 미생물검사실 보조원은 면허 요건 없음(제외)"
+   "note": "1~7쪽 확인. 임상병리사 공고는 모두 마감(안과검사실 건 12/16 종료)"
   },
   {
    "site": "서울아산병원",
    "ok": true,
-   "note": "1~3쪽 확인. 진단검사의학팀 임상병리사 2건은 12/6 마감, 진행중 공고 없음"
+   "note": "1~2쪽 확인. 병리팀 임상병리사(유전체검사) 1건 12/21"
   },
   {
    "site": "세브란스(연세의료원)",
    "ok": true,
-   "note": "yuhs.recruiter.co.kr 목록 확인. 신촌 체크업 검진팀 상시 모집(간호사·방사선사·임상병리사, 2027-02-28까지) 접수중. 개별 임상병리사 공고는 모두 마감"
+   "note": "yuhs.recruiter.co.kr 100건 확인. 용인 병리팀·진단검사의학팀, 강남 신경과/소아청소년과 뇌파 등 3건 접수중. 신촌 체크업 상시모집은 목록에서 사라짐"
   },
   {
    "site": "고려대학교의료원",
    "ok": true,
-   "note": "kumc.recruiter.co.kr 전체 목록 확인. 안암 2건(병리과 대체인력 12/14 15:00, 2027 인턴 임상병리사 12/16). 구로 핵의학과 계약직은 보건의료정보관리사(제외)"
+   "note": "kumc.recruiter.co.kr 1~5쪽 확인. 구로 심장초음파실 임상병리사(12/20), 안암 2027 인턴 임상병리사(12/16 마감일). 안암 병리과 대체인력은 마감, 구로 병리과 건은 보건의료정보관리사(제외)"
   },
   {
    "site": "아주대학교의료원",
    "ok": true,
-   "note": "ajoumc.recruiter.co.kr 확인. 진행중 임상병리사 공고 없음"
+   "note": "ajoumc.recruiter.co.kr 확인. 건강증진센터 출장검진 임상병리사 1건(12/20). 본문이 이미지라 세부조건 미확인"
   },
   {
    "site": "경희의료원",
    "ok": true,
-   "note": "recruit.incruit.com/khmc 1~7쪽 확인. 진행중 임상병리사 공고 없음(내분비연구실·직업환경의학과 건은 마감). 심장검사실 아르바이트는 접수·안내 업무로 면허 무관(제외)"
+   "note": "recruit.incruit.com/khmc 1~3쪽(진행중 전부) 확인. 진단검사의학과 임상병리사 1건(12/21). 심장검사실 아르바이트는 본문 확인 불가로 제외"
   }
  ]
 }
